@@ -1,6 +1,6 @@
 # OwO source distillation
 
-> This skill’s **default visual language** is distilled from real OwO products. WCAG / process docs remain general; tokens, layout shells, and component recipes prefer OwO conventions.
+> This skill's conventions are distilled from real OwO products. WCAG / process docs remain general; tokens, layout shells, and component recipes prefer OwO conventions. This file records provenance and does not define a default theme palette.
 
 ## Source map
 
@@ -16,19 +16,18 @@
 
 ## What is canonical vs product-local
 
-| Layer | Canonical (default) | Product-local (override) |
+| Layer | Canonical convention | Product-local (override) |
 |-------|---------------------|--------------------------|
 | Surfaces / text / border | Flight/Dashboard light+dark | Studio/Exam dark-only skins |
 | Spacing / radius / motion | 8/16/24/32 · 8/12/16 · 300ms | Studio radius 10; Exam radius 12 |
-| Brand triad | 默认紫 `#6C5CE7` / `#A29BFE` / `#00B894` | `[data-product]` accents |
+| Brand triad | Primary / secondary / accent roles; palette supplied by the consuming product | `[data-product]` accents |
 | Shell | Desktop sidebar 200/60; mobile bottom nav; desktop min ~1000 | Topbar shells (Exam/Studio) |
 | Status colors | BahnKlar-inspired ok/caution/critical/neutral | Flight NOTAM / log severities may still use ad hoc colors — prefer promoting to status tokens |
 
-## Preset brand triads (Flutter / Web Flight)
+## Historical preset examples (not defaults)
 
 | Name | Primary | Secondary | Accent |
 |------|---------|-----------|--------|
-| 默认紫 | `#6C5CE7` | `#A29BFE` | `#00B894` |
 | 圣诞红 | `#D32F2F` | `#EF5350` | `#FF9800` |
 | 海洋蓝 | `#0277BD` | `#4FC3F7` | `#00BCD4` |
 | 自然绿 | `#388E3C` | `#66BB6A` | `#8BC34A` |

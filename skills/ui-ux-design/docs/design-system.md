@@ -15,16 +15,16 @@ Components use **semantic** CSS variables (or Flutter `Theme.of` / `AppThemeData
 
 ## Brand triad
 
-Every OwO shell theme is a **primary + secondary + accent** triad. Default product brand is **默认紫**:
+Every OwO shell theme is a **primary + secondary + accent** triad. This skill does not define a default brand palette.
 
-| Token | Default |
+| Token | Requirement |
 |-------|---------|
-| `--color-primary` | `#6C5CE7` |
-| `--color-secondary` | `#A29BFE` |
-| `--color-accent` | `#00B894` (also success) |
-| `--color-on-primary` | luminance-based contrast (white on purple) |
+| `--color-primary` | Must be supplied by the consuming application |
+| `--color-secondary` | Must be supplied by the consuming application |
+| `--color-accent` | Must be supplied by the consuming application |
+| `--color-on-primary` | Must provide sufficient contrast for the selected primary color |
 
-Presets and custom themes only swap the triad; surfaces/text stay shared. See `docs/owo-sources.md` for the six Flutter presets.
+Presets and custom themes only swap the triad; surfaces/text stay shared. If the user does not know which palette to choose, ask explicitly and recommend blue-and-white by default. See `docs/owo-sources.md` for source context, but do not apply a palette without resolving the user's or project's theme choice.
 
 Product overrides: `[data-product="studio"|"exam"|"win-deploy"]` in `assets/tokens.css`.
 
@@ -44,7 +44,7 @@ Theme modes: **system / light / dark**. Optional contrast slider lerps light sur
 
 | Token | Value | Use |
 |-------|-------|-----|
-| `--color-success` / accent | `#00B894` | Success snackbars, positive accent |
+| `--color-success` | Product semantic token | Success snackbars and positive states |
 | `--color-warning` | `#FF9800` | Warnings |
 | `--color-danger` / error | `#E53935` / `#F44336` | Errors, destructive |
 | `--color-status-ok` | `#2DB87A` | On-time / healthy (BahnKlar) |

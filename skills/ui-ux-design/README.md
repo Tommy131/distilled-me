@@ -30,6 +30,6 @@ Invoke via `/ui-ux-design` or ask for OwO theming / design-system / a11y work. L
 
 ## Defaults
 
-- Brand triad: `#6C5CE7` / `#A29BFE` / `#00B894` (override per product).
+- No default brand palette is defined. Reuse the product theme; if the user has no preference, ask and recommend blue-and-white.
 - Space 8/16/24/32 · radius 8/12/16 · anim 300ms.
 - Light `#F5F6FA`/`#FFFFFF` · dark `#1A1A2E`/`#16213E`.

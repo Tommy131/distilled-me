@@ -4,18 +4,18 @@
  *   OwO-FlightAssistant-Middleware/web (generateThemeTokens)
  *   owo-ai-studio, exam-trainer, owo-win-deploy (product accent variants)
  *
- * Default brand = Flight / Dashboard purple triad.
- * Override with [data-product="studio"|"exam"|"win-deploy"] or set --color-primary in app code.
+ * No default brand color is defined here.
+ * The consuming application must provide --color-primary, --color-secondary,
+ * --color-accent, and the related on-color tokens. If the user has no preference,
+ * ask first and recommend a blue-and-white theme.
  * Components MUST consume semantic tokens only.
  */
 
 :root {
-  /* —— Brand triad (default: 默认紫) —— */
-  --color-primary: #6c5ce7;
-  --color-secondary: #a29bfe;
-  --color-accent: #00b894;
-  --color-on-primary: #ffffff;
-  --color-on-secondary: #ffffff;
+  /* —— Brand triad ——
+   * Set these in the consuming application or a product-specific theme.
+   * Do not add a skill-wide default palette here.
+   */
 
   /* —— Surfaces (light) —— */
   --color-background: #f5f6fa;
