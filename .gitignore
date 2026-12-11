@@ -12,3 +12,7 @@ Thumbs.db
 **/benchmark.json
 **/grading.json
 **/timing.json
+
+# 本机私有信息（服务器地址等）
+*.local.md
+__pycache__/

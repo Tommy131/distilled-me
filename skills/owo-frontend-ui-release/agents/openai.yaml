@@ -1,0 +1,4 @@
+interface:
+  display_name: "OwO 前端设计与安全发布"
+  short_description: "统一主题与响应布局，验证真实页面、生产入口和可回滚发布流程"
+  default_prompt: "使用 $owo-frontend-ui-release 按项目约束调整前端布局，验证主题与响应式效果；仅在我明确要求时部署。"

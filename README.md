@@ -1,6 +1,6 @@
 # destilled-me
 
-个人 skill 集合，布局与 [anthropics/skills](https://github.com/anthropics/skills) 相同：整个仓库放在某个工具的 skills 根目录下，工具递归找到 `skills/<name>/SKILL.md`。不需要给每个 skill 单独做链接。
+个人 skill 集合，布局与 [anthropics/skills](https://github.com/anthropics/skills) 相同：每个 skill 是 `skills/<name>/SKILL.md`。本仓库是唯一源，各工具的 skills 目录里按 skill 逐个链接过来。
 
 ## Skills
 
@@ -8,12 +8,13 @@
 |---|---|
 | `skills/software-engineering/` | 语言无关的工程基线：脚手架、架构、编码、测试、安全、发布、AI 协作边界 |
 | `skills/ui-ux-design/` | OwO 设计系统：token、布局壳、组件、WCAG 2.2 AA、动效 |
+| `skills/owo-frontend-ui-release/` | OwO! TravelAI Web UI 设计、修复、视觉验收与授权发布校验 |
 
 ## 新增一个 skill
 
 1. 建 `skills/<skill-name>/SKILL.md`，带 `name` 与 `description` frontmatter。
 2. 参考文档放 `skills/<skill-name>/docs/`，脚本放 `scripts/`，模板和静态资源放 `assets/`。
-3. 提交即可。仓库已经在 `~/.claude/skills/destilled-me`，Grok、Codex 也从这里读，不用再加 junction。
+3. 按下面的「链接到各工具」建链接，然后提交。
 
 ## 目录约定
 
@@ -26,14 +27,30 @@ destilled-me/
     │   ├── docs/
     │   ├── scripts/
     │   └── evals/
-    └── ui-ux-design/
+    ├── ui-ux-design/
+    │   ├── SKILL.md
+    │   ├── docs/
+    │   └── assets/
+    └── owo-frontend-ui-release/
         ├── SKILL.md
-        ├── docs/
-        └── assets/
+        ├── agents/
+        ├── references/
+        └── scripts/
 ```
 
 `SKILL.md` 只做路由入口，按任务加载对应子文档，不要把全部文档一次性塞进上下文。
 
-## 为什么不用每个 skill 一条链接
+## 链接到各工具
 
-工具扫描的是 skills 根目录下面任意深度的 `SKILL.md`（Codex 深度上限 6，`skills/<name>/SKILL.md` 在范围内）。集合仓库本身就是根目录的一个子目录，里面的 skill 会被一并发现。`anthropic-skills` 在 `~/.codex/skills` 和 `~/.grok/skills` 各有一份完整检出，所以那边连集合这一层也不用链接。本仓库只保留一份，另外两个工具的 skills 目录用一条指向整仓的 junction，避免三份历史分叉。
+目标目录：`~/.agents/skills`、`~/.claude/skills`、`~/.codex/skills`。Windows 上用 junction（不需要管理员权限）。在仓库根执行，已存在的同名项会跳过：
+
+```powershell
+foreach ($d in "$HOME\.agents\skills", "$HOME\.claude\skills", "$HOME\.codex\skills") {
+  foreach ($s in Get-ChildItem -Directory .\skills) {
+    $link = Join-Path $d $s.Name
+    if (-not (Test-Path $link)) { New-Item -ItemType Junction -Path $link -Target $s.FullName | Out-Null }
+  }
+}
+```
+
+移动仓库后 junction 会失效，需删除旧链接后重建。
