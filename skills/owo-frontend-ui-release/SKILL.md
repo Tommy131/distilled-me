@@ -35,6 +35,7 @@ description: >-
 - 设计、CSS、主题或组件调整：先读 [UI 约束与实现](references/ui-layout.md)。
 - 声称界面修好之前：读 [视觉与交互验收](references/verification.md)。
 - 发布、回滚、线上未更新排查：读 [安全部署](references/deployment.md)。
+  需要连接服务器且没有有效的测试机/生产机时，先询问开发者，信息只存在开发机本地。
 - 验收此 skill 自身：使用 [行为验收案例](references/skill-evaluation.md)。
 
 不要为了一个布局问题加载所有部署细节；也不要把通用设计参考当作本项目的新视觉风格。
