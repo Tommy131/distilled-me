@@ -8,7 +8,8 @@
 |---|---|
 | `skills/software-engineering/` | 语言无关的工程基线：脚手架、架构、编码、测试、安全、发布、AI 协作边界 |
 | `skills/ui-ux-design/` | OwO 设计系统：token、布局壳、组件、WCAG 2.2 AA、动效 |
-| `skills/owo-frontend-ui-release/` | OwO! TravelAI Web UI 设计、修复、视觉验收与授权发布校验 |
+| `skills/owo-frontend-ui-release/` | OwO! TravelAI Web UI 设计、修复、视觉验收与授权发布 |
+| `skills/safe-deploy/` | 通用安全部署：目标机器、备份、演练、自动回滚、公网验证与只读校验脚本 |
 
 ## 新增一个 skill
 
@@ -31,14 +32,21 @@ destilled-me/
     │   ├── SKILL.md
     │   ├── docs/
     │   └── assets/
-    └── owo-frontend-ui-release/
+    ├── owo-frontend-ui-release/
+    │   ├── SKILL.md
+    │   ├── agents/
+    │   └── references/
+    └── safe-deploy/
         ├── SKILL.md
-        ├── agents/
         ├── references/
         └── scripts/
 ```
 
 `SKILL.md` 只做路由入口，按任务加载对应子文档，不要把全部文档一次性塞进上下文。
+
+## 本机私有信息
+
+服务器信息只放在开发机的 `~/.owo/deploy/<仓库名>.local.md`，不进任何仓库。
 
 ## 链接到各工具
 

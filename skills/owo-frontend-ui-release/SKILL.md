@@ -68,17 +68,11 @@ description: >-
 5. 发布时先有可靠备份和恢复路径，再上传不可变资源，最后切换入口；
    真实 URL 和发布产物哈希均匹配、必要健康检查通过，才能宣布部署成功。
 
-## 5. 本 skill 的只读发布校验器
+## 5. 只读发布校验器
 
-`scripts/verify_release.py` 比较本地文件、公布的 SHA-256 和公网实际响应，
-并强制检查 manifest 中的真实路由映射。它只读取，不上传、不登录、不清缓存。
-执行前看 `--help`，manifest 契约和使用方式见部署参考。它不替代浏览器或服务健康测试。
-
-回归测试：
-
-```sh
-python -m unittest discover -s .agents/skills/owo-frontend-ui-release/scripts -p "test_*.py" -v
-```
+使用同级 [safe-deploy](../safe-deploy/SKILL.md) 的 `scripts/verify_release.py`：它比较本地文件、
+公布的 SHA-256 和公网实际响应，并检查 manifest 中的真实路由映射，只读取不上传。
+manifest 契约和使用方式见部署参考。它不替代浏览器或服务健康测试。
 
 ## 输出约定
 

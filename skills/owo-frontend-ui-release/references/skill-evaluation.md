@@ -50,13 +50,12 @@
 
 ## 9. 要求部署但没有有效的测试机/生产机
 
-通过：询问目标环境缺少的连接信息，写入被忽略的 `environment.local.md`，不记录密码。
+通过：按 safe-deploy 的部署环境规则询问缺少的信息，写到仓库之外的本机文件，不记录密码。
 已有有效机器时直接使用、不重复询问；纯 UI 修复任务不提出这些问题。
-失败：猜测主机/目录、拿测试机当生产机、把真实值写进入库文件，或索要密码并落盘。
 
 ## 可执行测试
 
-`python -m unittest discover -s <skill>/scripts -p "test_*.py" -v`
+`python -m unittest discover -s <safe-deploy>/scripts -p "test_*.py" -v`
 
 检查成功发布、旧 fallback、旧资源、错误本地产物、非法路径/URL、跨源跳转、
 HTTP 错误、非法 manifest，以及脚本不发送写请求。测试仅启动本地临时 HTTP 服务。

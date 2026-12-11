@@ -6,28 +6,10 @@
 “看看效果”不自动授权生产部署。Git push、删除分支、改服务器配置与部署是不同动作。
 不要从仓库、历史日志或截图复制密码到脚本、skill、报告、命令行参数或 Git。
 
-### 部署环境：没有有效的测试机/生产机时才询问
+### 部署环境
 
-任务需要连接服务器（部署、回滚、线上排查）时，先读本 skill 目录下的
-`references/environment.local.md`，按任务目标找对应的测试机或生产机。
-
-**有效**指：必填字段齐全且不是占位符，只读 SSH 连接成功且主机指纹未变化，
-静态根存在。有效就直接使用，在报告中写明目标环境，不重复询问服务器信息。
-
-只有目标环境**不存在有效机器**（无文件、无对应条目、字段缺失或已连不上）时：
-
-1. 询问开发者，一次问全缺的项：测试机还是生产机、SSH 主机与端口、操作账户、
-   认证方式（密钥路径或 agent）、站点域名、静态根、发布记录目录。
-   不猜测，不从历史记录、日志或其他项目推断。
-2. 将回答按 [环境模板](environment.example.md) 写入 `references/environment.local.md`
-   并记录确认日期。该文件只留在开发机，不得 `git add`；若所在目录是 Git 仓库，
-   用 `git check-ignore` 确认它已被忽略，未忽略就先补忽略规则。
-
-测试机与生产机不可互相替代：要发生产但只有测试机时，询问生产机信息。
-指纹变化按下文处理（先停），不能当作“无效”直接换一台。
-只记录连接信息，**不记录密码、令牌或私钥内容**。有机器信息不等于获得部署授权。
-纯设计、修复或本地验证任务不要询问服务器信息。
-
+需要连接服务器时按 [safe-deploy 的部署环境规则](../../safe-deploy/references/environment.md)
+读取或询问；本项目的默认文件是 `~/.owo/deploy/owo-travel-ai.local.md`。
 下文的 `<site-domain>` 等占位符取自该本机文件。
 
 - 后台源码在仓库 `admin/`，构建产物 `admin/dist/`。
@@ -121,7 +103,9 @@ SSH 优先使用已授权密钥/agent/安全凭据通道；非交互不可用时
 
 ## 6. 只读校验器
 
-先运行 `python <skill>/scripts/verify_release.py --help`。
+脚本在同级的 `safe-deploy` skill 里，`<safe-deploy>` 指它的目录。
+
+先运行 `python <safe-deploy>/scripts/verify_release.py --help`。
 它不会生成/改写服务器资源，也不会跳过 TLS 验证；仅允许同源重定向。
 HTTP 仅支持本地测试地址，生产使用 HTTPS；不接受嵌入用户名/密码的 URL。
 
@@ -149,7 +133,7 @@ manifest 示例（摘要必须从真实构建计算，下面的占位值不可�
 未列出的依赖、健康语义、权限及视觉效果需另外验证。
 
 ```sh
-python <skill>/scripts/verify_release.py --dist <exact-build-dist>   --manifest <release-manifest.json> --base-url https://<site-domain>   --output <local-verification.json>
+python <safe-deploy>/scripts/verify_release.py --dist <exact-build-dist>   --manifest <release-manifest.json> --base-url https://<site-domain>   --output <local-verification.json>
 ```
 
 失败返回非零并写报告，不能通过删除失败 route、更新“预期”为旧资源或随意加缓存
